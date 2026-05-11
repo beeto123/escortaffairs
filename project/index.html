@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>ContentConnect | Live Bookings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0a0c10;
+            color: #e8edf2;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid #1e242c;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #8b6b4d;
+            font-weight: 400;
+        }
+
+        .badge {
+            background: #1a1f26;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #9aa4b2;
+            letter-spacing: 0.3px;
+        }
+
+        .hero {
+            padding: 56px 0 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .light {
+            font-weight: 300;
+            color: #9aa4b2;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #7e8794;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 24px 0 48px;
+        }
+
+        .btn-book {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #8b6b4d;
+            color: #ffffff;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-book:hover {
+            background: #9e7b5c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 107, 77, 0.3);
+        }
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .feed-column {
+            flex: 1.4;
+            min-width: 280px;
+        }
+
+        .testimonials-column {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .card {
+            background: #111418;
+            border-radius: 20px;
+            border: 1px solid #1e242c;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #1e242c;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8b6b4d;
+            background: #0d1015;
+        }
+
+        .feed-row {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr 1.2fr;
+            padding: 14px 24px;
+            border-bottom: 1px solid #1a1f26;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .feed-row:hover {
+            background: #161c24;
+        }
+
+        .feed-header {
+            color: #6c7684;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            padding: 12px 24px;
+            background: #0d1015;
+            border-bottom: 1px solid #1e242c;
+            display: grid;
+            grid-template-columns: 1fr 0.8fr 1.2fr;
+        }
+
+        .feed-name {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .feed-location {
+            color: #9aa4b2;
+        }
+
+        .feed-payment {
+            color: #b87c4f;
+            font-size: 0.8rem;
+        }
+
+        .testimonial-item {
+            padding: 20px 24px;
+            border-bottom: 1px solid #1a1f26;
+        }
+
+        .testimonial-item:last-child {
+            border-bottom: none;
+        }
+
+        .testi-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .testi-stars {
+            color: #b87c4f;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .testi-text {
+            font-size: 0.85rem;
+            color: #9aa4b2;
+            line-height: 1.5;
+            font-style: normal;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid #1e242c;
+            font-size: 0.7rem;
+            color: #4a525f;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .btn-book {
+                padding: 12px 36px;
+                font-size: 1rem;
+            }
+            .feed-row, .feed-header {
+                padding: 12px 16px;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .btn-book {
+                padding: 10px 28px;
+                font-size: 0.9rem;
+            }
+            .feed-row, .feed-header {
+                grid-template-columns: 1fr 0.6fr 1fr;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="nav">
+        <div class="logo">Escort<span>Affairs</span></div>
+        <div class="badge">live • verified creators</div>
+    </div>
+
+    <div class="hero">
+        <h1>Real bookings.<br><span class="light">Real creators.</span></h1>
+        <p>Join others booking custom content</p>
+    </div>
+
+    <div class="cta-section">
+        <a href="book.html" class="btn-book">⟡ Book custom content ⟡</a>
+    </div>
+
+    <div class="two-columns">
+        <div class="feed-column">
+            <div class="card">
+                <div class="card-header">LIVE BOOKING STREAM</div>
+                <div class="feed-header">
+                    <span>Creator</span>
+                    <span>Location</span>
+                    <span>Payment</span>
+                </div>
+                <div id="feedList"></div>
+            </div>
+        </div>
+
+        <div class="testimonials-column">
+            <div class="card">
+                <div class="card-header">CLIENT LOVE</div>
+                <div id="commentList"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 ContentConnect — Discreet. Professional. Real.
+    </footer>
+</div>
+
+<script>
+    const firstNames = [
+        "Alex", "Jamie", "Jordan", "Taylor", "Casey", "Riley", "Morgan", "Cameron", "Quinn", "Avery",
+        "Blake", "Dakota", "Emerson", "Finley", "Harper", "Jesse", "Kendall", "Logan", "Marley", "Nico"
+    ];
+    const lastInitials = ["N.", "M.", "R.", "C.", "D.", "H.", "K.", "L.", "P.", "S.", "T.", "W."];
+    const locations = ["NYC", "LA", "MIA", "CHI", "ATL", "LV", "DAL", "DEN", "SEA", "BOS"];
+    const paymentMethods = ["Bitcoin", "Chime bank", "Apple pay", "Giftcard"];
+
+    function getRandomName() {
+        const first = firstNames[Math.floor(Math.random() * firstNames.length)];
+        const initial = lastInitials[Math.floor(Math.random() * lastInitials.length)];
+        return `${first} ${initial}`;
+    }
+
+    function getRandomLocation() {
+        return locations[Math.floor(Math.random() * locations.length)];
+    }
+
+    function getRandomPayment() {
+        return paymentMethods[Math.floor(Math.random() * paymentMethods.length)];
+    }
+
+    let bookings = [];
+    for (let i = 0; i < 15; i++) {
+        bookings.push({
+            name: getRandomName(),
+            location: getRandomLocation(),
+            payment: getRandomPayment()
+        });
+    }
+
+    function renderFeed() {
+        const container = document.getElementById('feedList');
+        if (!container) return;
+        container.innerHTML = '';
+        bookings.forEach(booking => {
+            const row = document.createElement('div');
+            row.className = 'feed-row';
+            row.innerHTML = `
+                <span class="feed-name">${escapeHtml(booking.name)}</span>
+                <span class="feed-location">${escapeHtml(booking.location)}</span>
+                <span class="feed-payment">${escapeHtml(booking.payment)}</span>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function updateLiveFeed() {
+        bookings.shift();
+        bookings.push({
+            name: getRandomName(),
+            location: getRandomLocation(),
+            payment: getRandomPayment()
+        });
+        renderFeed();
+    }
+
+    const testimonials = [
+        { name: "Michael R.", stars: "★★★★★", text: "Absolutely seamless experience. Very professional." },
+        { name: "Sarah K.", stars: "★★★★★", text: "Fast response and exactly what I needed. Will book again." },
+        { name: "James W.", stars: "★★★★☆", text: "Great service, felt completely at ease. Thank you!" },
+        { name: "Jessica L.", stars: "★★★★★", text: "The booking process was smooth and the follow-up was perfect." },
+        { name: "David M.", stars: "★★★★★", text: "Top tier professionalism. Highly recommended." },
+        { name: "Ashley T.", stars: "★★★★★", text: "Exceeded my expectations. Will definitely return." }
+    ];
+
+    function renderComments() {
+        const container = document.getElementById('commentList');
+        if (!container) return;
+        container.innerHTML = '';
+        testimonials.forEach(t => {
+            const div = document.createElement('div');
+            div.className = 'testimonial-item';
+            div.innerHTML = `
+                <div class="testi-name">${escapeHtml(t.name)}</div>
+                <div class="testi-stars">${t.stars}</div>
+                <div class="testi-text">"${escapeHtml(t.text)}"</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    renderFeed();
+    renderComments();
+    setInterval(updateLiveFeed, 4000);
+</script>
+</body>
+</html>

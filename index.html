@@ -146,7 +146,7 @@
 
         .feed-row {
             display: grid;
-            grid-template-columns: 1fr 0.8fr 1.2fr;
+            grid-template-columns: 1fr 0.8fr 1fr;
             padding: 14px 24px;
             border-bottom: 1px solid #1a1f26;
             font-size: 0.85rem;
@@ -167,7 +167,7 @@
             background: #0d1015;
             border-bottom: 1px solid #1e242c;
             display: grid;
-            grid-template-columns: 1fr 0.8fr 1.2fr;
+            grid-template-columns: 1fr 0.8fr 1fr;
         }
 
         .feed-name {
@@ -179,9 +179,9 @@
             color: #9aa4b2;
         }
 
-        .feed-payment {
-            color: #b87c4f;
-            font-size: 0.8rem;
+        .feed-price {
+            color: #10b981;
+            font-weight: 600;
         }
 
         .testimonial-item {
@@ -248,7 +248,7 @@
                 font-size: 0.9rem;
             }
             .feed-row, .feed-header {
-                grid-template-columns: 1fr 0.6fr 1fr;
+                grid-template-columns: 1fr 0.6fr 0.8fr;
                 font-size: 0.7rem;
             }
         }
@@ -258,7 +258,7 @@
 
 <div class="container">
     <div class="nav">
-        <div class="logo">Escort<span>Affairs</span></div>
+        <div class="logo">Content<span>Connect</span></div>
         <div class="badge">live • verified creators</div>
     </div>
 
@@ -278,7 +278,7 @@
                 <div class="feed-header">
                     <span>Creator</span>
                     <span>Location</span>
-                    <span>Payment</span>
+                    <span>Price</span>
                 </div>
                 <div id="feedList"></div>
             </div>
@@ -300,11 +300,27 @@
 <script>
     const firstNames = [
         "Alex", "Jamie", "Jordan", "Taylor", "Casey", "Riley", "Morgan", "Cameron", "Quinn", "Avery",
-        "Blake", "Dakota", "Emerson", "Finley", "Harper", "Jesse", "Kendall", "Logan", "Marley", "Nico"
+        "Blake", "Dakota", "Emerson", "Finley", "Harper", "Jesse", "Kendall", "Logan", "Marley", "Nico",
+        "Oakley", "Peyton", "Reese", "Sawyer", "Tatum", "Wren", "Zion", "Ellis", "Gracily", "Joseph"
     ];
-    const lastInitials = ["N.", "M.", "R.", "C.", "D.", "H.", "K.", "L.", "P.", "S.", "T.", "W."];
-    const locations = ["NYC", "LA", "MIA", "CHI", "ATL", "LV", "DAL", "DEN", "SEA", "BOS"];
-    const paymentMethods = ["Bitcoin", "Chime bank", "Apple pay", "Giftcard"];
+    
+    const lastInitials = ["A.", "B.", "C.", "D.", "H.", "K.", "L.", "M.", "N.", "P.", "R.", "S.", "T.", "W."];
+    
+    // Majority of locations: New Mexico, New Haven, and Texas cities
+    const locations = [
+        "New Mexico", "New Mexico", "New Mexico", "New Mexico", "New Mexico",  // 5x New Mexico
+        "New Haven", "New Haven", "New Haven",  // 3x New Haven
+        "Houston, TX", "Dallas, TX", "Austin, TX", "San Antonio, TX", "Fort Worth, TX", "El Paso, TX",  // 6x Texas
+        "Albuquerque, NM", "Santa Fe, NM", "Roswell, NM"  // extra New Mexico variations
+    ];
+    
+    const services = [
+        "$40 exclusive pic", "$50 custom content", "$30 private snap", "$75 video call",
+        "$100 premium", "$120 exclusive set", "$200 VIP package", "$150 party time",
+        "$30 content", "$100 massage", "$80 photoshoot", "$60 quick custom",
+        "$250 full day", "$350 exclusive", "$45 shoutout", "$90 collaboration",
+        "$40 hooking up", "$50 custom", "$30 exclusive"
+    ];
 
     function getRandomName() {
         const first = firstNames[Math.floor(Math.random() * firstNames.length)];
@@ -316,16 +332,16 @@
         return locations[Math.floor(Math.random() * locations.length)];
     }
 
-    function getRandomPayment() {
-        return paymentMethods[Math.floor(Math.random() * paymentMethods.length)];
+    function getRandomPrice() {
+        return services[Math.floor(Math.random() * services.length)];
     }
 
     let bookings = [];
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 20; i++) {
         bookings.push({
             name: getRandomName(),
             location: getRandomLocation(),
-            payment: getRandomPayment()
+            price: getRandomPrice()
         });
     }
 
@@ -339,7 +355,7 @@
             row.innerHTML = `
                 <span class="feed-name">${escapeHtml(booking.name)}</span>
                 <span class="feed-location">${escapeHtml(booking.location)}</span>
-                <span class="feed-payment">${escapeHtml(booking.payment)}</span>
+                <span class="feed-price">${escapeHtml(booking.price)}</span>
             `;
             container.appendChild(row);
         });
@@ -350,7 +366,7 @@
         bookings.push({
             name: getRandomName(),
             location: getRandomLocation(),
-            payment: getRandomPayment()
+            price: getRandomPrice()
         });
         renderFeed();
     }
@@ -361,7 +377,11 @@
         { name: "James W.", stars: "★★★★☆", text: "Great service, felt completely at ease. Thank you!" },
         { name: "Jessica L.", stars: "★★★★★", text: "The booking process was smooth and the follow-up was perfect." },
         { name: "David M.", stars: "★★★★★", text: "Top tier professionalism. Highly recommended." },
-        { name: "Ashley T.", stars: "★★★★★", text: "Exceeded my expectations. Will definitely return." }
+        { name: "Ashley T.", stars: "★★★★★", text: "Exceeded my expectations. Will definitely return." },
+        { name: "Chris P.", stars: "★★★★☆", text: "Solid service, communication was excellent throughout." },
+        { name: "Amanda N.", stars: "★★★★★", text: "Very happy with the entire experience. Worth it!" },
+        { name: "Kendall B.", stars: "★★★★★", text: "The custom video was amazing. Highly recommend!" },
+        { name: "Joseph B.", stars: "★★★★★", text: "Very professional and discreet. Will book again." }
     ];
 
     function renderComments() {
